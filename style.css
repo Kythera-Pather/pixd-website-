@@ -737,11 +737,21 @@ ul {
     box-sizing: border-box;
 }
 
-.form-group input:invalid,
-.form-group textarea:invalid,
-.form-group input.invalid,
-.form-group textarea.invalid {
-    border-color: #ff4d4d;
+/* Style for input fields directly marked as invalid (more robust) */
+input.invalid,
+textarea.invalid,
+select.invalid {
+    border-color: #ff4d4d !important; /* A noticeable red for errors */
+}
+
+.form-group.invalid input,
+/* This rule is now more specific to override the default border */
+.form-group.invalid input[type="text"],
+.form-group.invalid input[type="email"],
+.form-group.invalid input[type="tel"],
+.form-group.invalid textarea {
+    border-color: #ff4d4d !important; /* Ensure this style takes precedence */
+    border: 1px solid #ff4d4d !important; /* Ensure this style takes precedence */
 }
 .form-row {
     display: flex;

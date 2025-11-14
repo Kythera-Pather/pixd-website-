@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // --- A. Custom Modal Alert Function ---
-    const showAlert = (message, type = 'success') => {
+    const showAlert = (message, type = 'success', onOk = null) => {
         // Remove any existing modals
         const existingModal = document.querySelector('.modal-overlay');
         if (existingModal) {
@@ -35,7 +35,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Close when the "OK" button is clicked
         const okButton = modalOverlay.querySelector('.modal-ok-btn');
-        okButton.addEventListener('click', closeModal);
+        okButton.addEventListener('click', () => {
+            closeModal();
+            // If an onOk function was provided, call it after closing
+            if (typeof onOk === 'function') onOk();
+        });
     };
 
     // --- A. Universal Cart Icon Updater ---
@@ -247,49 +251,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const total = subtotal + shippingCost;
         subtotalElement.textContent = `R${subtotal.toFixed(2)}`;
         totalElement.textContent = `R${total.toFixed(2)}`;
-
-        // Handle form submission
-        const checkoutForm = document.querySelector('.checkout-form');
-        checkoutForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent the form from actually submitting
-
-            // --- Form Validation ---
-            const requiredFields = checkoutForm.querySelectorAll('[required]');
-            let isFormValid = true;
-
-            // Remove previous invalid states
-            requiredFields.forEach(field => {
-                field.classList.remove('invalid');
-            });
-
-            // Check each required field
-            requiredFields.forEach(field => {
-                if (field.value.trim() === '') {
-                    field.classList.add('invalid');
-                    isFormValid = false;
-                }
-            });
-
-            if (!isFormValid) {
-                showAlert('Please fill in all highlighted fields.', 'error');
-                return; // Stop the submission
-            }
-
-            if (cart.length === 0) {
-                showAlert('Your cart is empty. Please add items before checking out.', 'error');
-                return;
-            }
-
-            // Simulate order confirmation
-            const orderNumber = Math.floor(Math.random() * 900000) + 100000;
-            localStorage.setItem('lastOrderNumber', orderNumber);
-            showAlert('Order confirmed! Thank you for your purchase.');
-            
-            // Clear the cart and redirect to the home page
-            localStorage.removeItem('tylaCart');
-            updateCartIcon();
-            setTimeout(() => window.location.href = 'order-confirmation.html', 1000);
-        });
     }
 
     // --- 7. Order Confirmation Page Logic ---
@@ -305,6 +266,67 @@ document.addEventListener('DOMContentLoaded', () => {
             orderNumberElement.textContent = 'N/A';
         }
     }
+
+    // --- 8. Generic Form Validation ---
+    // This will apply to any form on the site, including checkout, contact, and fanclub.
+    const formsToValidate = document.querySelectorAll('form');
+    formsToValidate.forEach(form => {
+        form.addEventListener('submit', (event) => {
+            const requiredFields = form.querySelectorAll('[required]');
+            let allFieldsValid = true;
+
+            // Check each required field
+            requiredFields.forEach(field => {
+                const formGroup = field.closest('.form-group');
+                const targetElement = formGroup || field; // Target the form-group OR the field itself
+
+                if (field.value.trim() === '') {
+                    // Add 'invalid' class to make it red
+                    targetElement.classList.add('invalid');
+                    allFieldsValid = false;
+                } else {
+                    // Remove 'invalid' class if the field is now filled
+                    targetElement.classList.remove('invalid');
+                }
+            });
+
+            if (!allFieldsValid) {
+                event.preventDefault(); // Stop the submission
+                showAlert('Please fill in all highlighted fields.', 'error');
+                return;
+            }
+
+            // --- Specific logic for the checkout form ---
+            if (form.classList.contains('checkout-form')) {
+                event.preventDefault(); // We handle submission manually
+                const cart = JSON.parse(localStorage.getItem('tylaCart')) || [];
+
+                if (cart.length === 0) {
+                    showAlert('Your cart is empty. Please add items before checking out.', 'error');
+                    return;
+                }
+
+                // Simulate order confirmation
+                const orderNumber = Math.floor(Math.random() * 900000) + 100000;
+                localStorage.setItem('lastOrderNumber', orderNumber);
+
+                // Show confirmation and redirect ONLY after user clicks "OK"
+                showAlert('Order confirmed! Thank you for your purchase.', 'success', () => {
+                    // This code now runs after the user clicks "OK"
+                    localStorage.removeItem('tylaCart');
+                    updateCartIcon();
+                    window.location.href = 'order-confirmation.html';
+                });
+            }
+            // --- Specific logic for other forms (like contact/newsletter) ---
+            else if (!form.classList.contains('checkout-form')) {
+                event.preventDefault(); // Prevent actual submission for this demo
+                showAlert('Thank you for your submission!');
+                form.reset(); // Clear the form fields
+            }
+        });
+    });
+
 
 /* 
     Note: The cart page content is now fully dynamic and generated from localStorage!
