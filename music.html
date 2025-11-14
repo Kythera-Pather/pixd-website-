@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music - TYLA OFFICIAL</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- For Icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="top-nav">
+        <a href="index.html" class="logo">TYLA</a>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="music.html" class="active">Music</a></li>
+                <li><a href="tour.html">Tour Dates</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="fanclub.html">Fan Club</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <a href="#" aria-label="Search"><i class="fas fa-search"></i></a>
+            <a href="#" aria-label="Wishlist"><i class="fas fa-heart"></i></a>
+            <a href="cart.html" aria-label="Shopping Cart" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-item-count"></span>
+            </a>
+            <a href="#" aria-label="Profile"><i class="fas fa-user"></i></a>
+            <button class="hamburger-menu" aria-label="Open navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="content-page music-page">
+        <section class="content-hero" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070');">
+            <h1>Discography</h1>
+        </section>
+
+        <section class="page-section embedded-player-section">
+            <h2>Listen to the Album</h2>
+            <!-- Embedded Spotify Player -->
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/album/4NBd9GfaA7S1n22YcptR0s?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </section>
+
+        <section class="page-section album-section">
+            <div class="album-art">
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=2070" alt="Album Art for TYLA">
+            </div>
+            <div class="album-info">
+                <h2>Debut Album: TYLA</h2>
+                <p>The critically acclaimed self-titled debut album. Featuring the global hit "Water".</p>
+                <ol class="tracklist">
+                    <li>Intro</li>
+                    <li>Safer</li>
+                    <li>Water</li>
+                    <li>Truth or Dare</li>
+                    <li>No. 1</li>
+                    <li>Breathe Me</li>
+                    <li>...and more</li>
+                </ol>
+                <div class="streaming-links">
+                    <a href="#" class="stream-btn spotify"><i class="fab fa-spotify"></i> Spotify</a>
+                    <a href="#" class="stream-btn apple"><i class="fab fa-apple"></i> Apple Music</a>
+                    <a href="#" class="stream-btn youtube"><i class="fab fa-youtube"></i> YouTube</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section highlight-section">
+            <div class="section-content">
+                <h2>Singles & EPs</h2>
+                <div class="singles-grid">
+                    <div class="single-item">To Last</div>
+                    <div class="single-item">Overdue</div>
+                    <div class="single-item">Getting Late</div>
+                    <div class="single-item">Girl Next Door</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="global-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">About Tyla</a></li>
+                    <li><a href="merch.html">Shop Merch</a></li>
+                    <li><a href="tour.html">Tours</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Follow Tyla</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Stay Updated</h3>
+                <p>Join the newsletter for the latest updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TYLA OFFICIAL. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

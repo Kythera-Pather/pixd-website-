@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fan Club - TYLA OFFICIAL</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- For Icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="top-nav">
+        <a href="index.html" class="logo">TYLA</a>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="music.html">Music</a></li>
+                <li><a href="tour.html">Tour Dates</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="fanclub.html" class="active">Fan Club</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <a href="#" aria-label="Search"><i class="fas fa-search"></i></a>
+            <a href="#" aria-label="Wishlist"><i class="fas fa-heart"></i></a>
+            <a href="cart.html" aria-label="Shopping Cart" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-item-count"></span>
+            </a>
+            <a href="#" aria-label="Profile"><i class="fas fa-user"></i></a>
+            <button class="hamburger-menu" aria-label="Open navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="content-page">
+        <section class="content-hero" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1524232399995-994de3734262?q=80&w=2070');">
+            <h1>Join The Fan Club</h1>
+        </section>
+
+        <section class="page-section">
+            <div class="form-container">
+                <h2>Become an Official Member</h2>
+                <p>Sign up for exclusive content, early access to tickets, and special merch drops!</p>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <button type="submit" class="confirm-order-btn">Sign Up</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="page-section highlight-section">
+            <div class="section-content">
+                <h2>Fan Art Gallery</h2>
+                <p>We love seeing your creativity! Share your Tyla-inspired artwork with the community.</p>
+                <div class="fan-art-grid">
+                    <!-- Example fan art items -->
+                    <div class="fan-art-item">
+                        <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?q=80&w=2070" alt="Fan Art 1">
+                    </div>
+                    <div class="fan-art-item">
+                        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=1945" alt="Fan Art 2">
+                    </div>
+                    <div class="fan-art-item">
+                        <img src="https://images.unsplash.com/photo-1536924940846-227afb31e2a5?q=80&w=2066" alt="Fan Art 3">
+                    </div>
+                </div>
+                <a href="#" class="cta-button" style="margin-top: 2rem;">Submit Your Art</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="global-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Tyla</a></li>
+                    <li><a href="merch.html">Shop Merch</a></li>
+                    <li><a href="tour.html">Tours</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Follow Tyla</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Stay Updated</h3>
+                <p>Join the newsletter for the latest updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TYLA OFFICIAL. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

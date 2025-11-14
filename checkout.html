@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TYLA OFFICIAL</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- For Icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="top-nav">
+        <a href="index.html" class="logo">TYLA</a>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="music.html">Music</a></li>
+                <li><a href="tour.html">Tour Dates</a></li>
+                <li><a href="merch.html" class="active">Merch</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="fanclub.html">Fan Club</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <a href="#" aria-label="Search"><i class="fas fa-search"></i></a>
+            <a href="#" aria-label="Wishlist"><i class="fas fa-heart"></i></a>
+            <a href="cart.html" aria-label="Shopping Cart" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-item-count"></span>
+            </a>
+            <a href="#" aria-label="Profile"><i class="fas fa-user"></i></a>
+            <button class="hamburger-menu" aria-label="Open navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="checkout-page">
+        <div class="checkout-container">
+            <div class="checkout-header">
+                <h1>Checkout</h1>
+            </div>
+
+            <form class="checkout-form">
+                <!-- Express Checkout Section -->
+                <div class="form-section express-checkout-section">
+                    <h2>Express checkout</h2>
+                    <div class="express-btn-container">
+                        <button type="button" class="express-btn shop-pay">Shop Pay</button>
+                        <button type="button" class="express-btn paypal">PayPal</button>
+                        <button type="button" class="express-btn g-pay">Google Pay</button>
+                    </div>
+                    <div class="divider"><span>OR</span></div>
+                </div>
+
+
+                <!-- Left Side: Personal Information -->
+                <div class="form-section personal-info">
+                    <h2>Contact & Shipping</h2>
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" name="full-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" name="address" rows="4" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Right Side: Order Summary -->
+                <div class="form-section order-summary">
+                    <h2>Order Summary</h2>
+                    <div id="checkout-item-summary">
+                        <!-- Items will be injected here by JS -->
+                    </div>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">R0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>R10.00</span> <!-- Example fixed shipping -->
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Total</span>
+                        <span id="checkout-total">R0.00</span>
+                    </div>
+                </div>
+
+                <!-- Bottom: Payment Section -->
+                <div class="form-section payment-section">
+                    <h2>Payment Details</h2>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" placeholder="MM / YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="confirm-order-btn">Confirm Order</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="global-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Tyla</a></li>
+                    <li><a href="merch.html">Shop Merch</a></li>
+                    <li><a href="tour.html">Tours</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Follow Tyla</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Stay Updated</h3>
+                <p>Join the newsletter for the latest updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TYLA OFFICIAL. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

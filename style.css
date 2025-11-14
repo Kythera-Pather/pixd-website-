@@ -1,0 +1,1332 @@
+/* General Body & Font Styles */
+body {
+    margin: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #0d1b2a; /* Deep Navy Blue */
+    color: #ffffff;
+}
+
+a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #cccccc;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header and Navigation Bar */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: rgba(13, 27, 42, 0.7); /* Navy-based transparent background */
+    position: fixed; /* Changed to fixed for consistent header behavior */
+    width: 100%; /* Changed to 100% to span full width */
+    box-sizing: border-box; /* Ensures padding is included in the width */
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-links ul {
+    display: flex;
+}
+
+.nav-links li {
+    margin: 0 1.5rem;
+}
+
+.nav-links a {
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: #e0ac69; /* A warm, gold-like accent color */
+    border-bottom: 2px solid #e0ac69;
+    padding-bottom: 5px;
+}
+
+.nav-icons a {
+    font-size: 1.2rem;
+    margin-left: 1.5rem;
+}
+
+.hamburger-menu {
+    display: none; /* Hidden by default on desktop */
+    font-size: 1.5rem;
+    color: #fff;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 101; /* Ensure it's above other nav content */
+}
+
+.cart-icon {
+    position: relative;
+}
+
+.cart-item-count {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background-color: #e0ac69;
+    color: #121212;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* Hide cart count if it's empty */
+.cart-item-count:empty {
+    display: none;
+}
+
+/* Hero Banner Section */
+.hero-banner {
+    height: 100vh;
+    background-image: linear-gradient(rgba(13, 27, 42, 0.4), rgba(13, 27, 42, 0.4)), url('https://i.pinimg.com/1200x/c4/fd/14/c4fd14de785c323aeaf818fd3fdca208.jpg'); /* Replace with a photo of Tyla */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+    /* Content is centered by the flex container */
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background-color: #e0ac69;
+    color: #121212;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 2px solid #e0ac69;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: transparent;
+    color: #e0ac69;
+}
+
+/* Previews Section */
+.previews {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 4rem 5%;
+    background-color: #0d1b2a;
+}
+
+.preview-card {
+    background-color: #1b263b; /* Lighter Navy for cards */
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.preview-card h2 {
+    font-size: 1.5rem;
+    color: #e0ac69;
+    margin-top: 0;
+}
+
+.preview-card p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.preview-link {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid #e0ac69;
+    color: #e0ac69;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.preview-link:hover {
+    background-color: #e0ac69;
+    color: #121212;
+}
+
+/* --- MERCH PAGE STYLES --- */
+
+.merch-page {
+    padding-top: 8rem; /* Add top padding to push content below the fixed nav */
+    background-color: #0d1b2a;
+    padding-bottom: 4rem; /* Keep bottom padding */
+}
+
+.merch-header {
+    text-align: center;
+    margin-bottom: 1rem;
+    padding: 0 5%; /* Add horizontal padding to the header content */
+}
+
+.merch-header h1 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 2rem; /* Keep margin below title */
+}
+
+/* New styles for the image banner */
+.merch-banner-section {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Fixed height for the banner */
+    overflow: hidden;
+    margin-bottom: 3rem; /* Space below the banner */
+}
+
+.merch-banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image covers the area without distortion */
+    display: block; /* Removes extra space below image */
+}
+
+.merch-banner-overlay-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(13, 27, 42, 0.4); /* Navy-based overlay */
+    color: #ffffff;
+    text-align: center;
+    padding: 1rem 5%; /* Add horizontal padding to text */
+    box-sizing: border-box;
+}
+
+.merch-banner-overlay-text p {
+    margin: 0;
+    font-weight: bold;
+    font-size: 1.8rem; /* Larger font for banner text */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); /* Text shadow for better readability */
+    max-width: 800px; /* Constrain text width */
+}
+
+/* Merch Category Sections */
+.merch-category {
+    padding: 0 5%; /* Match horizontal padding */
+    margin-bottom: 4rem;
+}
+
+.category-title {
+    font-size: 2rem;
+    color: #e0ac69;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #415a77; /* Navy-based border */
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background-color: #1b263b; /* Lighter Navy for cards */
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+}
+
+.product-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    font-size: 1.2rem;
+    margin: 1rem 0 0.5rem;
+}
+
+.product-card .price {
+    font-size: 1.1rem;
+    color: #e0ac69;
+    font-weight: bold;
+    margin: 0 0 1.5rem;
+}
+
+.view-item-btn {
+    display: inline-block;
+    width: calc(100% - 4rem);
+    padding: 0.8rem 0;
+    margin-bottom: 2rem;
+    background-color: #e0ac69;
+    color: #121212;
+    border-radius: 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* --- PRODUCT DETAIL PAGE STYLES --- */
+
+.product-detail-page {
+    padding: 10rem 5% 4rem;
+    background-color: #0d1b2a;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.main-product-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.thumbnail-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.thumbnail {
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s ease, border-color 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+    opacity: 1;
+    border-color: #e0ac69;
+}
+
+.product-info h1 {
+    font-size: 2.5rem;
+    margin: 0 0 0.5rem;
+}
+
+.product-info .price {
+    font-size: 1.8rem;
+    color: #e0ac69;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.reviews {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-bottom: 1.5rem;
+    color: #e0ac69;
+}
+
+.reviews span {
+    color: #aaa;
+    margin-left: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.options-selector {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    background-color: #1b263b; /* Lighter Navy */
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.size-selector, .quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.options-selector label {
+    font-weight: bold;
+}
+
+.size-selector select {
+    background-color: #415a77; /* Muted Navy */
+    color: #fff;
+    border: 1px solid #778da9; /* Lighter Muted Navy */
+    border-radius: 5px;
+    padding: 0.5rem;
+}
+
+.quantity-btn {
+    background-color: #415a77; /* Muted Navy */
+    color: #fff;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.quantity-value {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.description {
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 2rem;
+}
+
+.add-to-cart-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem 0;
+    background-color: #e0ac69;
+    color: #121212;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+.secure-checkout-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* --- CART PAGE STYLES --- */
+
+.cart-page {
+    padding: 10rem 5% 4rem;
+    background-color: #0d1b2a;
+}
+
+.cart-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+        "header header"
+        "items summary";
+    gap: 2rem;
+}
+
+.cart-header {
+    grid-area: header;
+}
+
+.cart-header h1 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #415a77; /* Navy-based border */
+    padding-bottom: 1rem;
+}
+
+.cart-items-list {
+    grid-area: items;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: #1b263b; /* Lighter Navy */
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.cart-item-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-details h2 {
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+}
+
+.cart-item-details p {
+    margin: 0;
+    color: #aaa;
+}
+
+.cart-item-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #e0ac69;
+}
+
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 0 1rem;
+    transition: color 0.3s ease;
+}
+
+.remove-item-btn:hover {
+    color: #fff;
+}
+
+.cart-summary {
+    grid-area: summary;
+    background-color: #1b263b; /* Lighter Navy */
+    padding: 2rem;
+    border-radius: 8px;
+    height: fit-content; /* Make the box only as tall as its content */
+}
+
+.cart-summary h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #415a77; /* Navy-based border */
+    padding-bottom: 1rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.summary-row span:last-child {
+    font-weight: bold;
+}
+
+.total-row {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #415a77; /* Navy-based border */
+}
+
+.checkout-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem 0;
+    background-color: #e0ac69;
+    color: #121212;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 5px;
+    margin-top: 2rem;
+}
+
+/* --- CHECKOUT PAGE STYLES --- */
+
+.checkout-page {
+    padding: 10rem 5% 4rem;
+    background-color: #0d1b2a;
+}
+
+.checkout-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.checkout-header h1 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #415a77; /* Navy-based border */
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.checkout-form {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem 4rem;
+    grid-template-areas:
+        "express express"
+        "personal summary"
+        "payment payment";
+}
+
+.form-section {
+    background-color: #1b263b; /* Lighter Navy */
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+.form-section h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #415a77; /* Navy-based border */
+    padding-bottom: 1rem;
+}
+
+.express-checkout-section {
+    grid-area: express;
+    padding-bottom: 0;
+    border-bottom: none;
+    background: none;
+    padding: 0;
+}
+
+.express-checkout-section h2 {
+    border: none;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 1rem;
+}
+
+.express-btn-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.express-btn {
+    padding: 1rem;
+    border-radius: 5px;
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.express-btn:hover {
+    opacity: 0.9;
+}
+
+.express-btn.shop-pay { background-color: #5a31f4; }
+.express-btn.paypal { background-color: #ffc439; color: #003087; }
+.express-btn.g-pay { background-color: #000000; border: 1px solid #888; }
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #888;
+    margin: 2rem 0 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #415a77; /* Navy-based border */
+}
+
+.divider span {
+    padding: 0 1rem;
+}
+
+.personal-info {
+    grid-area: personal;
+}
+
+.order-summary {
+    grid-area: summary;
+    height: fit-content;
+}
+
+.payment-section {
+    grid-area: payment;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #ccc;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #0d1b2a; /* Darkest Navy */
+    border: 1px solid #415a77; /* Muted Navy Border */
+    border-radius: 5px;
+    color: #fff;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.form-group input:invalid,
+.form-group textarea:invalid,
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: #ff4d4d;
+}
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+#checkout-item-summary {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #415a77; /* Navy-based border */
+}
+
+.checkout-summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.checkout-summary-item .item-name {
+    color: #ccc;
+}
+
+.confirm-order-btn {
+    display: block;
+    width: 100%;
+    padding: 1.2rem 0;
+    background-color: #e0ac69;
+    color: #121212;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 5px;
+    margin-top: 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+.order-summary .summary-row,
+.order-summary .total-row {
+    font-size: 1rem;
+}
+
+.order-summary .total-row {
+    font-size: 1.2rem;
+}
+
+/* --- ORDER CONFIRMATION PAGE STYLES --- */
+
+.confirmation-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 8rem 5% 4rem;
+    box-sizing: border-box;
+    text-align: center;
+    position: relative;
+    background-color: #0d1b2a; /* Fallback color */
+}
+
+.confirmation-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://i.pinimg.com/1200x/c4/fd/14/c4fd14de785c323aeaf818fd3fdca208.jpg'); /* Faded Tyla image */
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1; /* Soft faded effect */
+    z-index: 1;
+}
+
+.confirmation-box {
+    background-color: rgba(27, 38, 59, 0.9); /* Semi-transparent navy background */
+    padding: 3rem 4rem;
+    border-radius: 12px;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.checkmark-icon {
+    font-size: 5rem;
+    color: #e0ac69;
+    margin-bottom: 1rem;
+}
+
+.confirmation-box h1 {
+    font-size: 2.8rem;
+    margin: 0 0 1rem;
+}
+
+.confirmation-box p {
+    font-size: 1.1rem;
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.order-number-info {
+    background-color: #0d1b2a;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.confirmation-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.confirmation-btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: 2px solid #e0ac69;
+}
+
+.confirmation-btn.primary {
+    background-color: #e0ac69;
+    color: #121212;
+}
+
+.confirmation-btn.secondary {
+    background-color: transparent;
+    color: #e0ac69;
+}
+
+/* Basic Responsive Adjustments */
+@media (max-width: 768px) {
+    .hamburger-menu {
+        display: block; /* Show hamburger on mobile */
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        background-color: #0d1b2a;
+        position: fixed;
+        top: 0;
+        left: -100%; /* Start off-screen */
+        width: 100%;
+        height: 100vh;
+        transition: left 0.3s ease-in-out;
+    }
+
+    .nav-links.active {
+        left: 0; /* Slide in when active */
+    }
+
+    .previews {
+        flex-direction: column;
+        align-items: center;
+    }
+    .merch-header h1 {
+        font-size: 2rem;
+    }
+    .product-container {
+        grid-template-columns: 1fr; /* Stack columns on mobile */
+    }
+    .product-info h1 {
+        font-size: 2rem;
+    }
+    .options-selector {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .cart-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "items"
+            "summary";
+    }
+    .checkout-form {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "personal"
+            "summary"
+            "payment";
+    }
+    .express-btn-container {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    .confirmation-box {
+        padding: 2rem;
+    }
+}
+
+/* --- GENERIC CONTENT PAGE STYLES --- */
+
+.content-page {
+    padding-top: 5rem; /* Less padding than merch page */
+    background-color: #0d1b2a;
+}
+
+.content-hero {
+    height: 40vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.content-hero h1 {
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
+
+.page-section {
+    padding: 4rem 5%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.page-section h2 {
+    font-size: 2rem;
+    color: #e0ac69;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #415a77; /* Navy-based border */
+}
+
+.page-section p {
+    line-height: 1.7;
+    color: #ccc;
+    margin-bottom: 1rem;
+}
+
+.highlight-section {
+    background-color: #0d1b2a;
+}
+
+/* About Page */
+.highlights-list {
+    list-style: none;
+    padding: 0;
+}
+
+.highlights-list li {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.highlights-list .fas {
+    color: #e0ac69;
+    width: 20px;
+}
+
+/* Music Page */
+.album-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.album-art img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.tracklist {
+    list-style-position: inside;
+    padding-left: 0;
+    color: #ccc;
+    margin-bottom: 2rem;
+}
+
+.tracklist li {
+    margin-bottom: 0.5rem;
+}
+
+.singles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.single-item {
+    background-color: #1b263b; /* Lighter Navy */
+    padding: 1.5rem;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.embedded-player-section {
+    background-color: #1b263b; /* Lighter Navy */
+    border-radius: 8px;
+}
+
+.streaming-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.stream-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: bold;
+    color: #fff;
+    border: 2px solid transparent;
+    transition: background-color 0.3s ease;
+}
+
+.stream-btn .fab {
+    font-size: 1.2rem;
+}
+
+.stream-btn.spotify { background-color: #1DB954; }
+.stream-btn.apple { background-color: #FA57C1; }
+.stream-btn.youtube { background-color: #FF0000; }
+
+.stream-btn:hover {
+    background-color: transparent;
+    color: #fff;
+}
+
+.stream-btn.spotify:hover { border-color: #1DB954; }
+.stream-btn.apple:hover { border-color: #FA57C1; }
+.stream-btn.youtube:hover { border-color: #FF0000; }
+
+
+/* Tour Page */
+.tour-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.tour-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    background-color: #1b263b; /* Lighter Navy */
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #e0ac69;
+}
+.tour-date {
+    text-align: center;
+    font-weight: bold;
+}
+.tour-date span {
+    display: block;
+}
+.tour-date span:first-child {
+    font-size: 1rem;
+    color: #e0ac69;
+}
+.tour-date span:last-child {
+    font-size: 2rem;
+}
+.tour-details h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+}
+.tour-details p {
+    margin: 0;
+    color: #aaa;
+}
+.tour-ticket-btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    background-color: #e0ac69;
+    color: #121212;
+    font-weight: bold;
+}
+.tour-item.sold-out .tour-ticket-btn {
+    background-color: #415a77; /* Muted Navy */
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+/* Contact/Fanclub Page */
+.form-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: #1b263b; /* Lighter Navy */
+    padding: 2rem 3rem;
+    border-radius: 8px;
+}
+
+/* Fanclub Page - Fan Art */
+.fan-art-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.fan-art-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.fan-art-item img:hover { transform: scale(1.05); }
+
+/* --- GLOBAL FOOTER STYLES --- */
+
+.global-footer {
+    background-color: #0d1b2a;
+    color: #aaa;
+    padding: 4rem 5% 2rem;
+    border-top: 1px solid #1b263b; /* Navy-based border */
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-column h3 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-column a {
+    color: #aaa;
+}
+
+.footer-column a:hover {
+    color: #e0ac69;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-icons a {
+    font-size: 1.5rem;
+    color: #aaa;
+}
+
+.social-icons a:hover {
+    color: #e0ac69;
+}
+
+.newsletter-form {
+    display: flex;
+    margin-top: 1rem;
+}
+
+.newsletter-form input {
+    flex-grow: 1;
+    padding: 0.8rem;
+    border: 1px solid #415a77; /* Muted Navy Border */
+    background-color: #1b263b; /* Lighter Navy */
+    color: #fff;
+    border-radius: 5px 0 0 5px;
+    border-right: none;
+}
+
+.newsletter-form button {
+    padding: 0.8rem 1.2rem;
+    background-color: #e0ac69;
+    color: #121212;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 0 5px 5px 0;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid #1b263b; /* Navy-based border */
+    font-size: 0.9rem;
+}
+
+/* --- CUSTOM MODAL/ALERT STYLES --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    z-index: 1000;
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.custom-alert-box {
+    background-color: #1b263b; /* Lighter Navy */
+    color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    border-left: 5px solid #e0ac69;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.show .custom-alert-box {
+    transform: scale(1);
+}
+
+.custom-alert-box.error {
+    border-left-color: #ff4d4d;
+}
+
+.custom-alert-box .fas {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.custom-alert-box.success .fas {
+    color: #e0ac69;
+}
+
+.custom-alert-box.error .fas {
+    color: #ff4d4d;
+}
+
+.custom-alert-box p {
+    margin: 0 0 1.5rem 0;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.custom-alert-box .modal-ok-btn {
+    padding: 0.8rem 2.5rem;
+}
